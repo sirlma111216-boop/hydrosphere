@@ -1,0 +1,147 @@
+.hydro-lab {
+  --lt: var(--teal,#007d76);
+  --li: var(--ink,#102d47);
+  --ls:#43637a;
+  --lb:#d6e5ea;
+  --lm:#e4f7f3;
+  color:var(--li);
+  font-size:clamp(.94rem,1.7vw,1.04rem);
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  container: lab / inline-size;
+  font-variant-numeric:tabular-nums;
+  text-align:left;
+}
+.hydro-lab *{box-sizing:border-box;min-width:0}
+.hydro-lab [hidden]{display:none!important}
+.hydro-lab :is(p,h3,form,details){margin:0}
+.hydro-lab .l-head h3{font-size:1.35em;letter-spacing:-.035em;line-height:1.3;color:var(--li);margin-bottom:.45em}
+.hydro-lab .l-head p{font-size:1em;line-height:1.65;color:var(--ls);max-width:71ch}
+.hydro-lab p.l-step-help{font-size:.86em;line-height:1.4;color:#136964;font-weight:650;margin:12px 0 6px}
+.hydro-lab .l-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.hydro-lab .l-steps button{display:flex;height:100%;width:100%;padding:7px 10px 7px 7px;gap:12px;align-items:center;text-align:left;border-radius:14px;border:1px solid var(--lb);background:white;cursor:zoom-in}
+.hydro-lab .l-steps button:hover{background:#f3fbfb}
+.hydro-lab .l-step-art{position:relative;width:clamp(72px,8.6cqi,102px);flex:none}
+.hydro-lab .l-step-art img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.hydro-lab .l-step-art span{position:absolute;top:4px;left:4px;display:grid;place-items:center;background:#063858eb;color:white;border-radius:8px;font-size:13px;font-weight:800;width:23px;height:23px}
+.hydro-lab .l-step-caption b{display:block;font-size:1.07em;line-height:1.3;color:#114963}
+.hydro-lab .l-step-caption>span{display:block;margin-top:4px;color:var(--ls);font-size:.96em;line-height:1.5;font-weight:550}
+.hydro-lab .l-step-dialog{position:fixed;inset:0;width:min(438px,94vw);max-width:94vw;max-height:92dvh;margin:auto;padding:20px;overflow:auto;border:0;border-radius:20px;overscroll-behavior:contain;color:var(--li);background:white}
+.hydro-lab .l-step-dialog::backdrop{background:#051f38ad}
+.hydro-lab .l-step-dialog img{width:min(320px,100%,43dvh);height:auto;display:block;border-radius:14px;margin:12px auto 16px}
+.hydro-lab .l-step-dialog h3{font-size:1.22em;margin-bottom:7px}
+.hydro-lab .l-step-dialog p{font-size:1em;line-height:1.65;margin:0 0 16px}
+.hydro-lab button[data-step-move]{flex:1 0 auto}
+.hydro-lab button[data-step-move="1"]{background:#006f68;color:white;border-color:#006f68}
+@container lab (max-width:830px){
+  .hydro-lab .l-steps{gap:9px}
+  .hydro-lab .l-steps button{flex-direction:column;align-items:flex-start;padding:6px 6px 9px;gap:7px}
+  .hydro-lab .l-step-art{width:100%}
+  .hydro-lab .l-step-art img{height:clamp(70px,18cqi,98px)}
+  .hydro-lab .l-step-caption{width:100%;padding:0 4px}
+}
+@container lab (max-width:560px){
+  .hydro-lab .l-steps{gap:6px}
+  .hydro-lab .l-steps button{padding:4px 4px 8px;gap:7px;text-align:center}
+  .hydro-lab .l-step-art span{top:3px;left:3px;width:20px;height:20px;font-size:12px;border-radius:6px}
+  .hydro-lab .l-step-caption{padding:0}
+  .hydro-lab .l-step-caption b{font-size:clamp(12px,4.4cqi,14px)}
+  .hydro-lab .l-step-caption>span{display:none}
+}
+.hydro-lab .l-split{display:grid;grid-template-columns:minmax(230px, .9fr) minmax(320px,1.24fr);gap:16px;margin:18px 0}
+.hydro-lab :is(.l-tools,.l-view,form,.l-record,[data-real]){padding:clamp(14px,3cqi,23px);border-radius:16px;border:1px solid var(--lb);background:white}
+.hydro-lab .l-tools,.hydro-lab [data-output],.hydro-lab [data-real]{display:flex;flex-direction:column;gap:12px}
+.hydro-lab .l-tools{border-color:#e8f0f4;background:#f2f7fa;align-self:start}
+.hydro-lab .l-view{background:#fff;box-shadow:0 5px 16px #12416809;align-self:start}
+.hydro-lab .l-tags,.hydro-lab .l-line{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.hydro-lab .l-line{justify-content:space-between;gap:10px}
+.hydro-lab button{font:inherit;font-size:.925em;font-weight:700;cursor:pointer;background:#fff;color:var(--li);padding:.55em .86em;min-height:43px;line-height:1.45;border-radius:12px;border:1px solid #bfd4de;box-shadow:none;transition:background .15s ease, border .15s ease}
+.hydro-lab .l-tags button{flex:1 1 auto}
+.hydro-lab button:hover:not(:disabled){border-color:var(--lt)}
+.hydro-lab button[aria-pressed=true],.hydro-lab button[type=submit],.hydro-lab button[data-sample]:not(:disabled){background:#006f68;border-color:#006f68;color:white}
+.hydro-lab button[type=submit]{padding:.72em 1.25em; margin-left:auto}
+.hydro-lab button:disabled{opacity:.5;cursor:default}
+.hydro-lab :is(input,textarea,button,summary):focus-visible{outline:3px solid #6484dc;outline-offset:3px}
+.hydro-lab .l-field{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;font-weight:650;color:var(--li);font-size:.95em}
+.hydro-lab .l-field output{color:#006860;font-weight:800;padding:.16em .62em;border-radius:10px;background:#d7f2ec}
+.hydro-lab .l-field input{grid-column:1/-1;width:100%;margin:0;accent-color:var(--lt);height:31px;cursor:pointer;box-shadow:none;padding:0;background:transparent}
+.hydro-lab .l-info{margin:0;line-height:1.6;font-size:.925em;color:var(--ls);border-left:3px solid #a3cfce;padding-left:12px}
+.hydro-lab .l-metrics{display:flex;gap:8px;flex-wrap:wrap}
+.hydro-lab .l-metrics>div{flex:1 1 82px;border-radius:12px;padding:12px;background:var(--lm);font-size:.885em;color:#225c59}
+.hydro-lab .l-metrics strong{display:block;color:#005c59;font-size:1.32em;font-weight:780;letter-spacing:-.03em}
+.hydro-lab .l-bar{display:grid;align-items:center;grid-template-columns:minmax(min-content,auto) 1fr auto;gap:9px;font-size:.91em}
+.hydro-lab .l-bar>span{width:7.32em;max-width:30cqi}
+.hydro-lab .l-bar>b{text-align:right;min-width:4.7em}
+.hydro-lab .l-bar>div,.hydro-lab .l-band{background:#e6eff6;height:12px;border-radius:7px;overflow:hidden}
+.hydro-lab .l-bar>div i{display:block;height:100%;transition:width .16s}
+.hydro-lab .l-band{height:26px;display:flex}
+.hydro-lab .l-dot{display:inline-block;width:.7em;height:.7em;margin-right:7px;border-radius:50%}
+.hydro-lab .l-table{overflow-x:auto;max-width:100%;border:1px solid var(--lb);border-radius:12px}
+.hydro-lab table{margin:0;min-width:0;width:100%;border-spacing:0;border-collapse:collapse;background:white;font-size:.9em;line-height:1.42;text-align:right}
+.hydro-lab .l-table :is(th,td){color:var(--li);text-align:right;border:none;padding:.62em .65em;line-height:1.45;font-size:1em}
+.hydro-lab .l-table th:first-child{text-align:left}
+.hydro-lab .l-table thead th{font-weight:720;background:#eff5f8}
+.hydro-lab .l-table tbody th{font-weight:550}
+.hydro-lab .l-table tbody tr+tr{border-top:1px solid #e9f0f3}
+.hydro-lab .l-table strong{color:#006b63}
+.hydro-lab .l-plot{width:100%;max-width:445px;align-self:center;display:block;overflow:visible;text-anchor:middle;color:var(--li)}
+.hydro-lab .l-plot text{font-size:12px;stroke:none;fill:currentColor;font-weight:600}
+.hydro-lab .l-key{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;font-size:.86em;font-weight:670}
+.hydro-lab .l-key i{display:inline-block;vertical-align:middle;width:20px;margin-right:5px}
+.hydro-lab details{padding:12px 14px;border-radius:12px;font-size:.94em;line-height:1.66;background:white;border:1px solid var(--lb)}
+.hydro-lab details[open]>*+*{margin-top:12px}
+.hydro-lab summary{cursor:pointer;font-weight:700;color:#175470}
+.hydro-lab details img{max-width:100%;display:block;border-radius:12px;margin:12px auto}
+.hydro-lab [data-real]{margin-bottom:16px}
+.hydro-lab .l-real :is(th,td){padding:.48em .24em;text-align:center}
+.hydro-lab .l-real input{width:100%;min-width:3.1em;max-width:7em;border:1px solid var(--lb);border-radius:7px;padding:5px;color:inherit;text-align:center;background:white;font:inherit;font-size:16px;height:40px;appearance:textfield}
+.hydro-lab .l-real input::-webkit-inner-spin-button{appearance:none}
+.hydro-lab .l-real input.l-active-cell{border-color:var(--lt);background:var(--lm)}
+.hydro-lab .l-real input:invalid{border-color:#a92937}
+.hydro-lab input[type=file]{max-width:100%}
+.hydro-lab [data-temp]{font-size:1.3em;color:#006b63}
+.hydro-lab .l-path{position:relative;display:grid;grid-template-columns:1fr .74fr 1fr;gap:6px;text-align:center;align-items:center;line-height:1.45;font-size:.9em;background:#e4f4fa;padding:32px 22px;border-radius:14px}
+.hydro-lab .l-path img{position:absolute;width:20px;height:28px;bottom:2px;right:2px}
+@media (prefers-reduced-motion:no-preference){
+  .hydro-lab .l-path .l-float{animation:l-drift 5s linear 1}
+}
+@keyframes l-drift {
+  0%,100%{bottom:2px;right:2px}
+  25%{bottom:2px;right:calc(100% - 22px)}
+  50%{bottom:calc(100% - 30px);right:calc(100% - 22px)}
+  75%{bottom:calc(100% - 30px);right:2px}
+}
+.hydro-lab .l-path span{padding:8px 4px;background:white;border-radius:10px;color:var(--ls);font-size:.96em}
+.hydro-lab .l-path b{display:block;color:var(--li)}
+.hydro-lab .l-path strong{color:#225b80}
+.hydro-lab .l-path .l-good{background:#006f68;color:white}
+.hydro-lab .l-good b{color:white}
+.hydro-lab .l-path span:first-child,.hydro-lab .l-path span:last-of-type{grid-column:1/-1;justify-self:center;min-width:51%}
+.hydro-lab .l-route{font-size:.91em;font-weight:680;color:#006b63}
+.hydro-lab .l-record,.hydro-lab form{margin:14px 0;background:white}
+.hydro-lab .l-record{background:#f2f9f9;border-color:#dcece9}
+.hydro-lab .l-record span{font-size:.82em;color:var(--ls)}
+.hydro-lab .l-record button[data-record]{background:var(--lm);color:#00665f;border:1px solid #98d4cb}
+.hydro-lab [data-observations]{font-size:.91em;color:var(--ls);margin-top:.55em}
+.hydro-lab .l-entry{display:grid;grid-template-columns:1fr auto;gap:.6em;align-items:center;border-top:1px solid #d6e5ea;padding:.33em 0}
+.hydro-lab .l-entry button{min-height:36px;padding:.25em .6em}
+.hydro-lab [role=status]:not(:empty){font-size:.91em;color:#01665e;font-weight:650;margin-top:.45em}
+.hydro-lab form label{display:block;font:inherit;color:var(--li)}
+.hydro-lab form label>b{display:block;margin-bottom:4px}
+.hydro-lab textarea{border-radius:12px;border:1px solid #bcd0d8;padding:.8em;font:inherit;font-size:16px;resize:vertical;min-height:92px;display:block;width:100%;color:var(--li);margin:12px 0;background:#fff}
+.hydro-lab .l-cite{color:var(--ls);font-size:.81em;margin:16px 0}
+.hydro-lab a{color:#155f84;text-decoration:underline;text-underline-offset:.15em}
+@container lab (max-width:650px){
+  .hydro-lab .l-split{grid-template-columns:1fr;gap:12px}
+  .hydro-lab .l-tools{gap:10px}
+  .hydro-lab .l-tags button{padding:.62em}
+}
+@container lab (max-width:380px){
+  .hydro-lab :is(.l-tools,.l-view,form,.l-record,[data-real]){padding:12px}
+  .hydro-lab .l-table :is(td,th){padding:.57em .38em}
+  .hydro-lab .l-bar>span{width:5em}
+  .hydro-lab .l-metrics>div{padding:9px}
+  .hydro-lab .l-bar{font-size:.87em}
+  .hydro-lab .l-path{font-size:.845em}
+}

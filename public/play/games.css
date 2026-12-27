@@ -1,0 +1,285 @@
+.hy-play {
+  --hy-ink: #052a3c;
+  --hy-white: #f4fcff;
+  --hy-tint: #9bf5e4;
+  --hy-yellow: #ffdb71;
+  --hy-red: #ff937f;
+  --hy-glass: #082f45e6;
+  --hy-border: 1px solid #b3f3ff40;
+  width:100%; min-width:0; color:var(--hy-white); font-size:16px;
+  text-align:left; line-height:1.4; word-break:keep-all;
+  font-variant-numeric:tabular-nums; isolation:isolate;
+  container:hydro-game / inline-size;
+}
+.hy-play *, .hy-play *::before, .hy-play *::after {box-sizing:border-box}
+.hy-play button {cursor:pointer;font:inherit;color:inherit;margin:0;touch-action:manipulation}
+.hy-play button:disabled {opacity:.48; cursor:default}
+.hy-play button:focus-visible {outline:3px solid var(--hy-yellow);outline-offset:-3px;z-index:3}
+.hy-play .hy-sprite {display:block;object-fit:contain;user-select:none;pointer-events:none;max-width:none;margin:0;border:0;background:none;border-radius:0}
+.hy-view {
+  overflow:hidden;position:relative;border-radius:24px;background:#06405a;
+  background-image:linear-gradient(135deg,#02283d4d 10%,#073d4d38 52%,#001e398c),var(--hy-scene);
+  background-size:cover;background-position:center;box-shadow:0 7px 18px #0e364511;
+}
+.hy-splash {background:linear-gradient(12deg,#002139ea,#03253c78 70%,#022c4654);padding:clamp(15px,3.8cqw,36px)}
+.hy-top,.hy-hud,.hy-guide,.hy-weather,.hy-order,.hy-order>div,.hy-cargo-actions,.hy-switches,.hy-switch>div,.hy-readout,.hy-bal-buttons {
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.hy-top {font-size:14px;font-weight:750;text-shadow:0 1px 5px #001627}
+.hy-top span:first-child {background:#032e43d9;color:var(--hy-tint);padding:6px 13px;border:var(--hy-border);border-radius:50px}
+.hy-mission {display:grid;grid-template-columns:1.08fr 1fr;background:linear-gradient(132deg,#125576,#02263d 84%)}
+.hy-feature {position:relative;overflow:hidden;min-width:0}
+.hy-play .hy-feature img {
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border:0;border-radius:0;user-select:none;pointer-events:none;
+}
+.hy-feature .hy-top {position:relative;padding:14px;gap:5px;align-items:flex-start}
+.hy-feature .hy-top span {background:#04263de6;color:#fff;font-size:13px;padding:6px 11px;border-radius:26px;border:var(--hy-border)}
+.hy-feature .hy-top span:first-child {color:var(--hy-tint)}
+.hy-briefing {padding:clamp(20px,3.4cqw,38px);display:flex;flex-direction:column;justify-content:center}
+.hy-caption {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hy-caption span {color:var(--hy-tint);font-size:13px;font-weight:850;padding:4px 8px;background:#73f3da1f;border-radius:8px}
+.hy-play .hy-caption h3 {font:inherit;font-size:clamp(26px,3.6cqw,38px);line-height:1.2;font-weight:900;letter-spacing:-.05em;color:#fff;margin:0}
+.hy-briefing strong {display:block;color:var(--hy-yellow);font-weight:750;font-size:clamp(15px,2cqw,18px);margin:14px 0 0}
+.hy-play .hy-briefing p {font:inherit;line-height:1.65;color:#edf9ff;margin:10px 0 20px}
+.hy-briefing .hy-btn {flex-shrink:0}
+.hy-intro {display:grid;grid-template-columns:1.12fr 1fr;align-items:end;gap:clamp(16px,3.6cqw,42px);min-height:335px;padding-top:20px}
+.hy-display {padding:0 clamp(0px,1cqw,15px);text-shadow:0 2px 8px #001627a3}
+.hy-display span {display:block;font-size:14px;font-weight:800;color:var(--hy-tint)}
+.hy-play .hy-display h3 {font:inherit;line-height:1.16;color:#fff;font-size:clamp(32px,5.7cqw,54px);letter-spacing:-.05em;font-weight:900;margin:7px 0 12px;text-shadow:0 2px 8px #001627a3}
+.hy-display strong {display:block;font-weight:650;line-height:1.6}
+.hy-display .hy-sprite {height:118px;width:min(100%,160px);margin-bottom:10px;filter:drop-shadow(0 5px 10px #053247a6)}
+.hy-rules {background:#062a40e8;border:var(--hy-border);padding:clamp(16px,2.6cqw,30px);border-radius:20px}
+.hy-rules b {color:var(--hy-tint);font-size:14px}
+.hy-play .hy-rules p {font:inherit;line-height:1.72;color:var(--hy-white);margin:8px 0 20px}
+.hy-play .hy-btn {
+  border:var(--hy-border);background:#15546f;color:white;min-height:48px;padding:11px 14px;
+  border-radius:14px;box-shadow:inset 0 -3px #001f3540;font-weight:800;
+  transition:background .12s,transform .1s;user-select:none;touch-action:none;
+}
+.hy-play .hy-prime {width:100%;background:var(--hy-yellow);color:#163444;font-size:17px}
+.hy-play .hy-btn:active,.hy-play .hy-btn.hy-down {transform:translateY(2px);background:#e2fef7;color:var(--hy-ink)}
+.hy-arena {
+  --hy-gap:clamp(9px,2cqw,16px);--hy-height:clamp(250px,48dvh,410px);
+  padding:var(--hy-gap);position:relative;outline:none;background:linear-gradient(#041f36e3,#002d45a6,#032639e8);
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.hy-hud {font-size:14px;gap:7px;font-weight:650}
+.hy-hud strong {margin-right:auto;font-size:clamp(16px,3.8cqw,22px)}
+.hy-hud span {text-align:right;white-space:nowrap;min-width:58px}
+.hy-hud span:nth-child(3) {min-width:78px}
+.hy-hud b {font-size:clamp(18px,3.5cqw,25px);color:var(--hy-tint);margin-right:2px}
+.hy-hud .hy-score {color:var(--hy-yellow)}
+.hy-hud .hy-urgent {color:var(--hy-red)}
+.hy-progress,.hy-hold {height:5px;background:#bfddea3d;border-radius:9px;overflow:hidden}
+.hy-progress {margin:10px 0 0}
+.hy-progress div,.hy-hold div {height:100%;background:var(--hy-tint);transform-origin:left}
+.hy-board {max-width:700px;margin:0 auto}
+.hy-guide {font-size:15px;padding:12px 3px}
+.hy-guide strong {color:#fff}
+.hy-guide span {font-size:14px;font-weight:700;color:var(--hy-tint);text-align:right}
+.hy-hint {text-align:center;font-weight:550;color:#d9f1fe;font-size:13px;margin-top:10px}
+.hy-pop {
+  position:absolute;top:21%;left:50%;pointer-events:none;z-index:9;
+  background:var(--hy-tint);color:var(--hy-ink);font-size:16px;font-weight:900;
+  white-space:nowrap;border-radius:24px;padding:7px 13px;box-shadow:0 3px 10px #06334b42;
+  animation:hy-rise .85s ease-out both;
+}
+.hy-pop.hy-bad {background:var(--hy-red);color:#3d210c}
+@keyframes hy-rise {
+  0% {transform:translate(-50%,0) scale(.9);opacity:.3}
+  18% {transform:translate(-50%,-16px) scale(1.04);opacity:1}
+  70% {opacity:1}
+  100% {transform:translate(-50%,-52px);opacity:0}
+}
+
+/* Moving playfields use percentage coordinates for identical courses on all screens. */
+.hy-field {
+  position:relative;isolation:isolate;overflow:hidden;touch-action:none;border-radius:17px;
+  border:var(--hy-border);background-image:linear-gradient(#04638d35,#002b4b7a),var(--hy-scene);
+  background-size:cover;background-position:center;height:var(--hy-height);cursor:pointer;
+}
+.hy-field+.hy-btn {margin-top:12px}
+.hy-item,.hy-pointer {position:absolute;pointer-events:none;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:3}
+.hy-item .hy-sprite {width:clamp(36px,8cqw,55px);height:clamp(36px,8cqw,55px);filter:drop-shadow(0 2px 3px #00213591)}
+.hy-item span {
+  position:absolute;top:90%;padding:1px 6px;font-size:13px;white-space:nowrap;font-weight:800;
+  background:var(--hy-glass);color:#fff;border-radius:6px;
+}
+.hy-hazard span {background:#892f2f}
+.hy-item.hy-vessel {z-index:5}
+.hy-vessel .hy-sprite,.hy-swimmer .hy-sprite {width:clamp(54px,13cqw,82px);height:clamp(52px,11cqw,74px)}
+.hy-stream {display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:auto}
+.hy-stream button {border:none;padding:0;background:#0030493d;display:flex;align-items:end;justify-content:center;border-radius:0}
+.hy-stream button+button {border-left:1px dashed #ffffff8c}
+.hy-stream button.hy-aim {background:linear-gradient(transparent,#94fff818,#88f9e396)}
+.hy-stream button span {font-size:14px;font-weight:800;padding:1px 8px;margin-bottom:6px;border-radius:30px;background:var(--hy-glass)}
+.hy-zones,.hy-layers {height:100%;display:grid;grid-template-rows:repeat(4,1fr);font-weight:800}
+.hy-zones div {display:flex;align-items:center;justify-content:space-between;padding:0 4%;font-size:clamp(14px,3cqw,20px);background:#124691b8;text-shadow:0 1px 4px #051d30bb}
+.hy-zones div+div,.hy-layers div+div {border-top:1px dashed #ffffff91}
+.hy-zones div:nth-child(2) {background:#096684b0}
+.hy-zones div:nth-child(3) {background:#b66822b8}
+.hy-zones div:nth-child(4) {background:#b0412cc2}
+.hy-zones .hy-yes {box-shadow:inset 0 0 0 5px var(--hy-tint)}
+.hy-zones .hy-no {box-shadow:inset 0 0 0 5px var(--hy-red)}
+.hy-reticle {width:34%;position:absolute;left:37%;top:50%;border-top:2px dashed var(--hy-yellow);pointer-events:none}
+.hy-reticle .hy-sprite {width:56px;height:56px;position:absolute;left:50%;transform:translate(-50%,-50%);filter:drop-shadow(1px 1px 4px #0b293d80)}
+.hy-layers {grid-template-rows:17% 47% 36%;transition:grid-template-rows .7s ease;color:white;text-shadow:0 1px 5px #022132}
+.hy-layers.hy-winter {grid-template-rows:37% 27% 36%}
+.hy-layers div {background:#b36636a6;display:grid;place-items:center;font-size:14px}
+.hy-layers div:nth-child(2) {background:linear-gradient(#8955429e,#146578ac,#0c4279bd)}
+.hy-layers div:nth-child(3) {background:#0a2253d1}
+.hy-winter div:first-child {background:#14788aac}
+.hy-station .hy-sprite,.hy-berg .hy-sprite {width:clamp(35px,7cqw,47px);height:clamp(35px,7cqw,47px)}
+.hy-gyre {max-width:580px;margin:auto;cursor:crosshair}
+.hy-gyre::before {content:'';position:absolute;inset:0;background:#00264970}
+.hy-route {position:absolute;inset:17% 16%;border:2px dashed #fff9;border-radius:13%;pointer-events:none}
+.hy-route div {position:absolute;font-size:clamp(11px,1.9cqw,14px);font-weight:800;padding:3px 8px;border-radius:12px;background:#723514e6;text-align:center;white-space:nowrap}
+.hy-north {left:50%;top:-15%;transform:translate(-50%,-50%)}
+.hy-south {left:50%;bottom:-15%;transform:translate(-50%,50%)}
+.hy-west {top:50%;left:-14%;transform:translate(-50%,-50%) rotate(-90deg)}
+.hy-route .hy-east {top:50%;right:-14%;transform:translate(50%,-50%) rotate(90deg);background:#0e499ce8}
+.hy-haul .hy-north,.hy-haul .hy-south {display:none}
+.hy-midtext {position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:clamp(12px,2.8cqw,16px);text-align:center;font-weight:800;color:#fff;text-shadow:0 2px 5px #012333}
+.hy-pointer {font-size:32px;color:var(--hy-yellow)}
+.hy-pointer[hidden] {display:none}
+.hy-dock span,.hy-heat span {background:var(--hy-yellow);color:var(--hy-ink);top:62%}
+.hy-dock .hy-sprite,.hy-heat .hy-sprite {filter:drop-shadow(0 0 6px #ffe16d)}
+.hy-heat .hy-sprite {filter:sepia(1) saturate(6) drop-shadow(0 0 7px #ffb65e)}
+.hy-shield {opacity:.55}
+
+/* Pipe rotation, cargo selection and paired observations. */
+.hy-plumbing {width:min(calc(100% - 50px),var(--hy-height));margin:auto}
+.hy-pipes,.hy-cargo,.hy-cards {display:grid;gap:clamp(5px,1cqw,10px)}
+.hy-pipes {grid-template-columns:repeat(4,1fr);gap:4px;aspect-ratio:1;margin:auto}
+.hy-pipes button,.hy-cargo button,.hy-cards button {
+  position:relative;display:grid;place-items:center;min-width:0;padding:0;
+  background:#0b3c55eb;border:var(--hy-border);border-radius:12px;
+  box-shadow:inset 0 -3px #03213540;transition:background .15s;
+}
+.hy-pipes .hy-filled {background:#116478}
+.hy-conduit {position:absolute;inset:0;--hy-pipe:#abbbc1}
+.hy-filled .hy-conduit {--hy-pipe:#90f8e2}
+.hy-conduit::after {content:'';position:absolute;width:32%;height:32%;border-radius:50%;background:var(--hy-pipe);left:34%;top:34%}
+.hy-arm {border:0;background:var(--hy-pipe);position:absolute}
+.hy-arm-1,.hy-arm-4 {width:32%;height:52%;left:34%}
+.hy-arm-2,.hy-arm-8 {width:52%;height:32%;top:34%}
+.hy-arm-1 {top:-2%}
+.hy-arm-4 {bottom:-2%}
+.hy-arm-2 {right:-2%}
+.hy-arm-8 {left:-2%}
+.hy-farm,.hy-source {position:absolute;top:50%;transform:translateY(-50%);color:var(--hy-yellow);font-size:clamp(22px,5cqw,32px)}
+.hy-farm {left:104%}
+.hy-source {right:100%}
+.hy-source .hy-sprite {width:clamp(26px,6cqw,38px);height:clamp(26px,6cqw,38px)}
+.hy-order,.hy-cargo,.hy-cargo-actions {max-width:480px;margin:auto}
+.hy-order {padding:10px 14px;background:var(--hy-glass);border-radius:16px;margin-bottom:10px;font-size:14px}
+.hy-order .hy-sprite {width:54px;height:52px}
+.hy-order>div:last-child {display:block;text-align:right}
+.hy-order strong {display:block;color:var(--hy-yellow);font-size:20px}
+.hy-cargo,.hy-cards {grid-template-columns:repeat(3,minmax(0,1fr))}
+.hy-cargo button {height:clamp(60px,12dvh,98px);align-content:center;font-size:18px}
+.hy-cargo .hy-sprite {width:48px;height:clamp(31px,6dvh,55px)}
+.hy-cargo button[aria-pressed=true] {background:var(--hy-tint);color:var(--hy-ink)}
+.hy-cargo-actions {padding-top:10px;font-size:13px}
+.hy-cargo-actions .hy-btn {flex-shrink:0;min-height:42px}
+.hy-cards {max-width:515px;margin:auto}
+.hy-cards button {height:clamp(73px,13.3dvh,106px);font-size:15px}
+.hy-cards .hy-sprite {width:46px;height:44px}
+.hy-card .hy-face,.hy-reveal .hy-back {display:none}
+.hy-card.hy-reveal {background:#fff2d2;color:#52391b}
+.hy-feb.hy-reveal {background:#d6f0ff;color:#08365a}
+.hy-reveal .hy-face {display:grid;place-items:center;line-height:1.3}
+.hy-face b {font-size:18px}
+.hy-reveal.hy-paired {background:#0b564edb;color:#b6f8df;box-shadow:none}
+.hy-paired::after {content:'✓';position:absolute;right:6px;top:4px}
+
+/* Instruments */
+.hy-instruments,.hy-switches,.hy-bal-buttons {max-width:520px;margin:auto}
+.hy-instruments {display:grid;gap:23px;padding:clamp(14px,3cqw,24px);background:var(--hy-glass);border:var(--hy-border);border-radius:18px}
+.hy-readout {font-size:13px;margin-bottom:10px}
+.hy-readout .hy-sprite {width:42px;height:42px}
+.hy-readout>div {margin-right:auto}
+.hy-readout strong {display:block;color:var(--hy-yellow);font-size:20px}
+.hy-readout span {background:#14937e66;border-radius:8px;padding:6px;text-align:center}
+.hy-track {background:#020f2680;border-radius:9px;position:relative;height:20px}
+.hy-track div {position:absolute;top:0;height:100%;background:#388e7c;border:1px solid var(--hy-tint);border-radius:4px}
+.hy-track i {position:absolute;top:-4px;bottom:-4px;width:5px;border-radius:6px;transform:translateX(-50%);background:var(--hy-yellow);box-shadow:0 1px 4px #01142685}
+.hy-ready .hy-track div,.hy-hold div {background:var(--hy-tint)}
+.hy-ready .hy-track i {background:#113a56}
+.hy-ready .hy-readout strong {color:var(--hy-tint)}
+.hy-switches,.hy-bal-buttons {margin-top:14px}
+.hy-switch,.hy-bal-buttons button {flex:1;text-align:center}
+.hy-switch b {color:var(--hy-yellow)}
+.hy-switch>div {gap:6px;margin-top:7px}
+.hy-switch .hy-btn {font-size:22px;flex:1;padding:6px}
+.hy-weather {font-size:17px;color:var(--hy-yellow)}
+.hy-forecast {text-align:center;font-size:14px}
+@container hydro-game (max-width:620px) {
+  .hy-mission {grid-template-columns:1fr}
+  .hy-feature {height:clamp(150px,56cqw,265px)}
+  .hy-feature .hy-top {padding:11px}
+  .hy-feature .hy-top span {font-size:12px;padding:5px 10px}
+  .hy-briefing {padding:clamp(15px,4.5cqw,23px)}
+  .hy-briefing strong {margin-top:9px}
+  .hy-play .hy-briefing p {font-size:15px;line-height:1.56;margin:8px 0 16px}
+  .hy-intro {grid-template-columns:1fr;min-height:0}
+  .hy-display .hy-sprite {width:88px;height:85px;float:right;margin:0 0 6px 8px}
+  .hy-play .hy-rules p {font-size:15px;line-height:1.6;margin-bottom:16px}
+  .hy-display strong {font-size:15px}
+}
+@container hydro-game (max-width:410px) {
+  .hy-play .hy-display h3 {font-size:28px}
+  .hy-display .hy-sprite {width:60px;height:66px}
+  .hy-top,.hy-guide,.hy-guide span {font-size:13px}
+  .hy-hud {font-size:12px;gap:5px}
+  .hy-hud strong {font-size:14px}
+  .hy-hud span,.hy-hud span:nth-child(3) {min-width:0}
+  .hy-hud b {font-size:16px}
+  .hy-readout {gap:7px}
+  .hy-readout .hy-sprite {width:32px;height:34px}
+  .hy-readout span {font-size:12px}
+  .hy-order .hy-sprite {display:none}
+  .hy-hint {font-size:12px}
+  .hy-route .hy-east {transform:translate(50%,-50%) rotate(90deg);font-size:10px}
+}
+@media (max-height:540px) and (orientation:landscape) {
+  @container hydro-game (min-width:465px) {
+    .hy-mission {grid-template-columns:.9fr 1.1fr}
+    .hy-feature {height:auto}
+    .hy-briefing {padding:14px}
+    .hy-feature .hy-top {padding:8px}
+    .hy-feature .hy-top span {font-size:11px;padding:5px 7px}
+    .hy-play .hy-briefing p {font-size:14px;line-height:1.43;margin:5px 0 12px}
+    .hy-play .hy-caption h3 {font-size:22px}
+    .hy-briefing strong {margin-top:8px}
+  }
+  .hy-intro {min-height:0;padding-top:12px;grid-template-columns:1fr 1.2fr}
+  .hy-splash {padding:14px}
+  .hy-display .hy-sprite {float:none;width:82px;height:68px}
+  .hy-play .hy-display h3 {font-size:27px}
+  .hy-play .hy-rules p,.hy-display strong {font-size:14px;line-height:1.45}
+  .hy-arena {--hy-height:clamp(168px,calc(100dvh - 182px),295px);padding:7px 10px}
+  .hy-hint {display:none}
+  .hy-guide {padding:5px 3px}
+  .hy-switches,.hy-bal-buttons {margin-top:4px}
+  .hy-instruments {gap:9px;padding:9px}
+  .hy-readout {margin-bottom:5px}
+  .hy-cards {grid-template-columns:repeat(3,1fr);gap:4px}
+  .hy-cards button {height:56px}
+  .hy-cards .hy-sprite {height:25px}
+  .hy-reveal .hy-face {display:block}
+  .hy-face b {font-size:14px;padding:0 3px}
+  .hy-cargo button {height:46px;display:flex;justify-content:center}
+  .hy-cargo .hy-sprite {width:28px}
+  .hy-order {font-size:12px;padding:4px 12px}
+  .hy-order .hy-sprite {height:35px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .hy-play .hy-btn,.hy-layers {transition:none}
+  .hy-pop {animation-name:hy-fade}
+}
+@keyframes hy-fade {
+  0%,80% {transform:translate(-50%,-38px);opacity:1}
+  100% {transform:translate(-50%,-38px);opacity:0}
+}
