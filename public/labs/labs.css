@@ -145,3 +145,33 @@
   .hydro-lab .l-bar{font-size:.87em}
   .hydro-lab .l-path{font-size:.845em}
 }
+
+
+/* Keep the chooser and current recording target together, above the graph. */
+.hydro-lab .l-instrument{margin:18px 0 0;border-radius:18px;padding:clamp(10px,2cqi,18px);border:1px solid #c5e3e2;background:#eff9f8}
+.hydro-lab .l-modes>.l-tags{flex:1 0 auto;max-width:360px}
+.hydro-lab .l-modes button[data-ble]{background:#103f63;border-color:#103f63;color:white}
+.hydro-lab .l-modes button[data-ble]:hover:not(:disabled){background:#09547d}
+.hydro-lab [data-disconnect]{color:#963848}
+.hydro-lab [data-bt-status]{font-size:.91em;color:#294f62;margin:10px 2px 0}
+.hydro-lab .l-instrument [data-real]{border:none;margin:12px 0 0;padding:clamp(9px,1.6cqi,16px)}
+.hydro-lab .l-monitor{display:grid;grid-template-columns:minmax(174px,2fr) 3fr;gap:14px}
+.hydro-lab .l-meter,.hydro-lab .l-read{display:flex;flex-direction:column;gap:6px;justify-content:center;align-items:stretch;font-size:.94em}
+.hydro-lab .l-meter{padding:14px 10px;text-align:center;background:#103f63;color:#d6ecf2;border-radius:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+.hydro-lab .l-meter [data-temp]{color:white;font-weight:780;font-size:clamp(26px,4.5cqi,40px);line-height:1.14}
+.hydro-lab .l-meter [data-device]{letter-spacing:.04em;font-weight:700;font-size:.88em;color:#9cebdd}
+.hydro-lab .l-meter [data-recent]{color:#e1f1ff;font-size:.86em}
+.hydro-lab .l-read [data-sample]:disabled{background:#e3eff0;color:#406368;opacity:1}
+.hydro-lab [data-last],.hydro-lab [data-progress]{font-weight:650;color:#126861}
+.hydro-lab [data-progress]{margin-left:4px}
+.hydro-lab .l-instrument .l-real th{white-space:nowrap}
+.hydro-lab .l-instrument .l-active-cell{outline:2px solid #007b71;outline-offset:-2px}
+@container lab (max-width:520px){
+  .hydro-lab .l-modes>.l-tags,.hydro-lab .l-modes>button{flex-basis:100%;max-width:100%}
+  .hydro-lab .l-monitor{grid-template-columns:1fr;gap:9px}
+  .hydro-lab .l-meter{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;padding:12px;gap:3px 9px}
+  .hydro-lab .l-meter [data-temp]{grid-area:1/2/3/3;white-space:nowrap}
+  .hydro-lab .l-instrument .l-real :is(th,td){padding:.4em .18em}
+  .hydro-lab .l-instrument .l-real th:first-child{position:sticky;left:0;z-index:1;background:#eff5f8}
+  .hydro-lab .l-instrument .l-real input{min-width:2.72em;padding:3px}
+}

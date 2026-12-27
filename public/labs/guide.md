@@ -25,11 +25,11 @@
 
 가상 실험은 처음 수온을 20 ℃로 설정한다. 등 세기가 중간일 때 10분 후 1·3·5·7·9 cm의 수온 상승을 각각 5.3·2.6·1.2·0.5·0.2 ℃로 놓고, 약과 강에서는 각각 0.6배와 1.4배로 설정했다. 3분간 더 가열하면 이 상승분의 30%를 더한다. 그 뒤 바람 없음·약·중·강 조건에 맞춰 위에서부터 각각 1·2·3·4개의 같은 양의 물이 섞였다고 보고 해당 수온의 평균으로 치환한다. 중간 재생은 선형 보간이다. 이 값은 변인 통제와 그래프 해석을 연습하기 위해 정했다. 실측 예측값이나 측정기의 교정 기준으로 쓰지 않는다.
 
-1. 4차시 탐구에서 **직접 측정**을 선택한다. 수온표에는 0~60 ℃ 범위의 값을 넣는다. 같은 깊이 3곳 이상에서 처음·가열 10분·추가 3분의 자료를 모두 기록한다. 한 대로 순차 측정하면 시간이 지나고 물도 섞일 수 있으므로 동시에 잰 것으로 간주하지 않는다.
+1. [4차시 탐구 바로 열기](https://hydrosphere.sirlma.workers.dev/?lesson=4&stage=lab)는 교사 사전 점검이나 개인 연습용이다. 학급에 제출하려면 클래스 코드로 들어와 탐구 활동에서 측정한다. **버니어 온도 센서 연결**을 누르면 직접 측정으로 전환되며 브라우저의 기기 선택 창이 열린다. 별도 센서 앱이나 설치 프로그램이 필요 없다.
 2. **CSV 내보내기**로 양식을 받거나 아래 예시 구조를 쓴다. 첫 줄과 깊이 순서를 유지하고 빈 값은 비운다. 자료를 불러오면 현재 표는 대체된다. 불러온 파일은 브라우저에서 처리한다. 실험 설정은 별도로 등과 바람 버튼에서 맞춘다.
 3. 선택 사항인 블루투스는 HTTPS 또는 로컬 개발 환경에서 Web Bluetooth를 제공하는 브라우저가 필요하다. 수업 전 학교 정책과 기기에서 권한을 확인한다. 지원되지 않는 iPhone·iPad 환경 등에서는 CSV 또는 직접 입력으로 진행한다. 교실 코드 연결과 가상 실험은 블루투스 없이 가능하다.
-4. 센서 전원을 켜고 다른 앱의 연결을 종료한다. **Vernier 연결**에서 Go Direct 온도계를 선택하거나 **PASCO 준비**를 누르고 모듈을 불러온 뒤 **PASCO 기기 선택**을 누른다. 두 방식 모두 브라우저의 기기 선택 창에서 승인한다. 온도계 한 대씩 연결한다.
-5. 수온표의 원하는 칸을 누르고 온도가 안정되면 센서 영역에서 해당 깊이의 **기록** 버튼을 누른다. 변화가 없는지 관찰한 뒤 다음 깊이에서 반복한다. 마치면 **연결 끊기**를 누른다. 실제 측정표와 가상 수조는 섞이지 않는다. 가상 수조 1회와 실측 1회를 비교해 제출할 수도 있다.
+4. 버니어 Go Direct 온도 센서(GDX-TMP)는 전원 버튼을 한 번 눌러 빨간불이 깜박이는지 확인한다. 기기 목록에서 센서 라벨과 같은 번호를 골라 연결한다. 초록불이 깜박이고 수온이 보이면 준비 완료다. 목록에 없으면 다른 컴퓨터나 Graphical Analysis 등에서 연결을 끊는다. PASCO는 **직접 측정 → 센서 연결 도움말과 PASCO 온도계 → PASCO 준비 → PASCO 기기 선택** 순으로 진행한다.
+5. 한 대로 순차 측정한다. 수면에서 아래로 1·3·5·7·9 cm 중 원하는 칸을 누르고 센서 끝을 해당 깊이에 둔다. 최근 5초 수온 범위로 변화를 관찰하고 값이 안정되면 **기록**을 누른다. 표시된 최신 수온을 0.1 ℃ 단위로 기록하고 다음 칸으로 이동한다. 같은 깊이 3곳 이상에서 처음·가열 10분·추가 3분의 수온을 모두 기록한다. 센서를 옮기는 동안 시간이 흐르고 물이 섞일 수 있음을 수업에서 논의한다. 마치면 **연결 끊기**를 누른다. 화면을 유지하면 끊긴 뒤에도 표가 남아 재연결할 수 있다. 가상 수조 1회와 실측 1회를 비교해 제출할 수도 있다.
 6. 제출하면 담아 둔 수치와 결론이 해당 수업 기록으로 전송된다. 별도로 내보내지 않은 표는 화면을 벗어나면 사라진다.
 
 ```csv
@@ -43,7 +43,7 @@ cm,initial,heated,wind
 
 ## 센서 기술 범위
 
-- [Vernier Go Direct 1.8.3](https://github.com/VernierST/godirect-js) 배포 파일 `dist/godirect.min.esm.js`를 `vendor/godirect.js`로 포함했다. [BSD-3-Clause 고지](vendor/godirect-license.txt). `selectDevice(true)`로 BLE 기기를 고르고 활성화된 첫 섭씨 채널의 `value-changed`를 구독한다. [GDX-TMP 설명서](https://www.vernier.com/manuals/GDX-TMP).
+- [Vernier Go Direct](https://github.com/VernierST/godirect-js)의 공식 npm 패키지 `@vernier/godirect@1.8.3`에서 `dist/godirect.min.esm.js`를 `vendor/godirect.js`로 포함했다. [BSD-3-Clause 고지](vendor/godirect-license.txt) · [GDX-TMP 설명서](https://www.vernier.com/manuals/gdx-tmp/). 사용자 클릭에서 Web Bluetooth로 GDX를 선택한다. `godirect.createDevice`와 `open(false)`를 거쳐 첫 섭씨 채널만 활성화하고 `value-changed`를 구독한 뒤 `start(500)`으로 0.5초 간격의 측정을 요청한다. 0~60 ℃ 범위를 벗어나거나 3.5초 이상 새 값이 없으면 기록을 막고, 수신 도중 10초간 값이 없으면 연결을 닫는다. 버니어 센서 연결에는 외부 CDN이나 API 키가 필요 없다.
 - PASCO Wireless Temperature의 `Temperature` 채널은 [OpenPhysics의 독립 구현 pasco-ble 0.3.70](https://github.com/OpenPhysics/pascoTS)을 쓴다. [PASCO Scientific의 공개 Python 구현](https://github.com/PASCOscientific/pasco_python)을 참고한 교육·비상업용 라이브러리다. [사용 조건과 고지](vendor/pasco-license.txt). PASCO 공식 인증 앱이 아니다. 선택 시에만 [esm.sh 고정 버전](https://esm.sh/pasco-ble@0.3.70)을 동적으로 가져온다. 학교망에서 이 호스트의 HTTPS가 차단되면 PASCO 연결은 사용할 수 없다. `scan`, `connect` 후 섭씨 단위를 확인하고 `readData('Temperature')`로 약 1초 간격으로 한 번씩 읽는다.
 - [Web Bluetooth 지원 여부](https://developer.mozilla.org/en-US/docs/Web/API/Web_Bluetooth_API)를 확인한다. Windows Chrome, Android Chrome에서 사전 시험을 권장한다. 임의의 센서에 자동으로 연결하거나 측정값을 자동으로 전송하지 않는다. 온도계 고유 번호를 탐구 기록에 넣지 않는다.
 - 센서 호출과 측정표 기록, 종료 흐름은 모의 장치로 점검했다. 실물 기기와 각 펌웨어, 학교망에서의 모듈 로드 여부는 수업 전 확인이 필요하다.

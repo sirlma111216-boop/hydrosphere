@@ -37,6 +37,7 @@ function reset(){
  stop();clearTimeout(liveTimer);epoch++;room=auth=null;participantView=false;pending=false;pop.close()
 }
 function home(view='home',keep=false){
+ if(new URLSearchParams(location.search).get('stage')==='lab'&&!new URLSearchParams(location.search).has('join'))history.replaceState({},'','/')
  reset();page=view;if(!keep)filter=0;header()
  const gaming=view==='games'
  if(view==='notes'){notebook();top();return}
@@ -185,9 +186,9 @@ function save(field,value,index){
  }).catch(()=>false)
  return queue
 }
-function learn(id,arcade){
+function learn(id,arcade,initialStage){
  reset();page=arcade?'arcade':'study';lesson=lessons[id-1]
- record=read('solo'+id,blank());stage=arcade?3:record.step
+ record=read('solo'+id,blank());stage=arcade?3:(initialStage??record.step)
  render()
 }
 async function move(next){
@@ -381,6 +382,12 @@ document.addEventListener('click',async e=>{
  case 'removeNow':manage('remove',x);break
  }
 })
-const entry=new URL(location.href).searchParams.get('join')?.toUpperCase()
-home()
-if(entry&&/^[A-Z0-9]{6}$/.test(entry))read('key:'+entry)?resume(entry):join(entry)
+const params=new URL(location.href).searchParams
+const entry=params.get('join')?.toUpperCase()
+const labId=Number(params.get('lesson'))
+if(!entry&&params.get('stage')==='lab'&&Number.isInteger(labId)&&lessons[labId-1]){
+ learn(labId,false,2)
+}else{
+ home()
+ if(entry&&/^[A-Z0-9]{6}$/.test(entry))read('key:'+entry)?resume(entry):join(entry)
+}

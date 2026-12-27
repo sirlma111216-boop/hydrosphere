@@ -15,6 +15,7 @@ export function mountLab(root,{lesson,save,sound,restored}) {
   section.className='hydro-lab';
   section.innerHTML=`<div class="l-head"><h3>${lab.title}</h3><p>${lab.guide}</p></div>
   ${stepCards(Number(lesson))}
+  ${lab.before||''}
   ${split(lab.controls,'<div data-output></div>')}
   ${lab.extra||''}
   <div class="l-record">
